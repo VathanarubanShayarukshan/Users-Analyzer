@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
-from flask import Flask, abort, g, jsonify, render_template, request, Response
+from flask import Flask, abort, g, jsonify, redirect, render_template, request, Response
 
 from analyzer import build_snippet, find_cf_console_url
 
@@ -184,18 +184,8 @@ def public_server_url():
     return find_cf_console_url() or request.host_url.rstrip("/")
 
 
-def normalize_url(raw):
-    url = (raw or "").strip().rstrip("/")
-    if not url:
-        return None
-    if not url.startswith(("http://", "https://")):
-        url = "https://" + url
-    return url
-
-
-def make_snippet(name, server=None):
-    if not server:
-        server = public_server_url()
+def make_snippet(name):
+    server = public_server_url()
     app_id, snippet = build_snippet(name, server)
     out_dir = BASE_DIR / "snippets"
     out_dir.mkdir(exist_ok=True)
@@ -213,22 +203,13 @@ def make_snippet(name, server=None):
 def create():
     if request.method == "POST":
         name = (request.form.get("name") or "").strip()[:120]
-        override = normalize_url(request.form.get("server") or "")
         if not name:
             return render_template(
-                "create.html",
-                server=public_server_url(),
-                server_url_override=override,
-                error="App பெயர் தேவை.",
+                "create.html", server=public_server_url(), error="App பெயர் தேவை."
             ), 400
-        app_id, snippet, server = make_snippet(name, override)
+        app_id, snippet, server = make_snippet(name)
         return render_template(
-            "create.html",
-            server=server,
-            server_url_override=override,
-            name=name,
-            app_id=app_id,
-            snippet=snippet,
+            "create.html", server=server, name=name, app_id=app_id, snippet=snippet
         )
     return render_template("create.html", server=public_server_url())
 
@@ -239,11 +220,19 @@ def app_code(app_id):
     a = db.execute("SELECT * FROM apps WHERE app_id = ?", (app_id,)).fetchone()
     if a is None:
         abort(404)
-    override = normalize_url(request.args.get("server") or "")
-    _, snippet, server = make_snippet(a["name"], override)
-    return render_template(
-        "code.html", a=a, snippet=snippet, server=server, override=override
-    )
+    _, snippet, server = make_snippet(a["name"])
+    return render_template("code.html", a=a, snippet=snippet, server=server)
+
+
+@app.route("/app/<app_id>/delete", methods=["POST"])
+def app_delete(app_id):
+    db = get_db()
+    if db.execute("SELECT 1 FROM apps WHERE app_id = ?", (app_id,)).fetchone() is None:
+        abort(404)
+    for t in ("sessions", "users", "apps"):
+        db.execute(f"DELETE FROM {t} WHERE app_id = ?", (app_id,))
+    db.commit()
+    return redirect("/")
 
 
 @app.route("/")

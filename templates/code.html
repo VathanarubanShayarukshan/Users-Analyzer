@@ -19,11 +19,8 @@
   pre { background: #0f1420; border: 1px solid #232c42; border-radius: 8px; padding: 14px; overflow: auto; max-height: 480px; font-size: 12px; line-height: 1.5; white-space: pre-wrap; word-break: break-all; }
   .hint { color: #9aa7bd; font-size: 13px; line-height: 1.8; }
   .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-  .ovf { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; margin-top: 12px; }
-  .ovf label { flex: 1 1 320px; }
-  .ovf .ovlbl { display: block; color: #9aa7bd; font-size: 12px; margin-bottom: 6px; }
-  .ovf input { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #232c42; background: #0f1420; color: #e8ecf4; font-size: 14px; }
-  .ovf input:focus { outline: none; border-color: #2563eb; }
+  .btn.danger { background: #7f1d1d; }
+  .btn.danger:hover { background: #991b1b; }
 </style>
 </head>
 <body>
@@ -37,23 +34,15 @@
       <span>
         <button class="btn" type="button" onclick="copyCode()">📋 Copy</button>
         <a class="btn ghost" href="/app/{{ a.app_id }}">📊 Analytics</a>
+        <a class="btn ghost" href="/export/{{ a.app_id }}/sessions.csv">⬇ CSV</a>
+        <a class="btn ghost" href="/">← Dashboard</a>
+        <form method="post" action="/app/{{ a.app_id }}/delete" onsubmit="return confirm('{{ a.name }} app-ஐ நிரந்தரமாக நீக்குவீர்களா?')" style="display:inline">
+          <button class="btn danger" type="submit">🗑 Delete</button>
+        </form>
       </span>
     </div>
     <pre id="snippet">{{ snippet }}</pre>
     <p class="hint">இந்த code-ஐ உங்கள் app HTML-ன் <code>&lt;/body&gt;</code> tag-க்கு <strong>முன்</strong> ஒட்டவும்.</p>
-
-    <hr style="border:none; border-top:1px solid #232c42; margin:18px 0">
-    <form method="get" action="/app/{{ a.app_id }}/code" class="ovf">
-      <label>
-        <span class="ovlbl">🔗 Server URL மாற்று</span>
-        <input type="text" name="server" placeholder="https://உங்கள்-tunnel.trycloudflare.com" value="{{ override or '' }}">
-      </label>
-      <button class="btn ghost" type="submit">↻ Code மீண்டும் உருவாக்கு</button>
-    </form>
-    <p class="hint" style="margin-top:10px; margin-bottom:0">
-      விட்டால் <code>cf console.txt</code>-லிருந்த URL பயன்படும் (default: <code>{{ server }}</code>).
-      Override enter செய்தால், அந்த URL-உடன் snippet மீண்டும் display ஆகும் — Copy பண்ணியவுடன் use செய்யலாம்.
-    </p>
   </div>
 </div>
 <script>

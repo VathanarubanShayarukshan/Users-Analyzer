@@ -39,14 +39,11 @@
     <form method="post" action="/create">
       <label for="name">App பெயர்</label>
       <input type="text" id="name" name="name" placeholder="எ.கா. My Super App" value="{{ name or '' }}" autofocus required>
-      <label for="server" style="margin-top:14px">Server URL (override) <span class="muted" style="font-weight:400; font-size:12px">— விட்டால் <code>cf console.txt</code>-லிருந்து தானாக படிக்கும்</span></label>
-      <input type="text" id="server" name="server" placeholder="https://உங்கள்-tunnel.trycloudflare.com" value="{{ server_url_override or '' }}">
       <button class="btn" type="submit" style="margin-top:14px">📋 HTML Code உருவாக்கு</button>
     </form>
     <p class="hint" style="margin-bottom:0">
-      🔗 Default Server URL (tracking code-ல் பயன்படுவது): <code>{{ server }}</code><br>
+      🔗 Server URL (tracking code-ல் பயன்படுவது): <code>{{ server }}</code><br>
       இந்த URL <code>cf console.txt</code> file-லிருந்து தானாக படிக்கப்படுகிறது (Cloudflare tunnel).
-      மாற்ற வேண்டுமானால் மேலே <em>Server URL (override)</em> field-ல் enter செய்யவும்.
     </p>
   </div>
 
@@ -59,7 +56,9 @@
       <strong>உங்கள் HTML Tracking Code</strong>
       <span>
         <button class="btn green" type="button" onclick="copyCode()">📋 Copy</button>
-        <a class="btn ghost" href="/app/{{ app_id }}">📊 Analytics →</a>
+        <a class="btn ghost" href="/app/{{ app_id }}">📊 Analytics</a>
+        <a class="btn ghost" href="/export/{{ app_id }}/sessions.csv">⬇ CSV</a>
+        <a class="btn" href="/" style="background:#232c42">← Dashboard</a>
       </span>
     </div>
     <pre id="snippet">{{ snippet }}</pre>

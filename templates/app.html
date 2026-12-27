@@ -23,8 +23,10 @@
   .chartbox { background: #171e2e; border-radius: 12px; padding: 16px; }
   .chartbox h3 { margin: 0 0 12px; font-size: 14px; color: #9aa7bd; font-weight: 600; }
   .downloads { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn { display: inline-block; background: #2563eb; color: #fff; padding: 9px 16px; border-radius: 8px; font-size: 13px; }
+  .btn { display: inline-block; background: #2563eb; color: #fff; padding: 9px 16px; border-radius: 8px; font-size: 13px; border: none; cursor: pointer; }
   .btn.green { background: #16a34a; }
+  .btn.ghost { background: #232c42; }
+  .btn.danger { background: #7f1d1d; }
   .btn:hover { filter: brightness(1.1); }
   .tablebox { border-radius: 12px; overflow: auto; background: #171e2e; max-height: 420px; }
   table { width: 100%; border-collapse: collapse; }
@@ -59,6 +61,11 @@
     <a class="btn green" href="/export/{{ a.app_id }}/users.csv">⬇ Users CSV</a>
     <a class="btn" href="/export/{{ a.app_id }}/sessions.json">⬇ Sessions JSON</a>
     <a class="btn" href="/export/{{ a.app_id }}/users.json">⬇ Users JSON</a>
+    <a class="btn ghost" href="/app/{{ a.app_id }}/code">📋 Tracking Code</a>
+    <a class="btn ghost" href="/">← Dashboard</a>
+    <form method="post" action="/app/{{ a.app_id }}/delete" onsubmit="return confirm('{{ a.name }} app-ஐ நிரந்தரமாக நீக்குவீர்களா?')" style="display:inline">
+      <button class="btn danger" type="submit">🗑 Delete App</button>
+    </form>
   </div>
 
   <h2>🌍 நாடுகள்</h2>
