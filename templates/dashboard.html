@@ -19,8 +19,16 @@
   tr:last-child td { border-bottom: none; }
   .empty { background: #171e2e; border-radius: 12px; padding: 32px; text-align: center; color: #9aa7bd; line-height: 1.9; }
   code { background: #232c42; padding: 2px 8px; border-radius: 6px; font-size: 13px; }
-  .btn { display: inline-block; background: #2563eb; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 13px; }
+  .btn { display: inline-block; background: #2563eb; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 13px; border: none; cursor: pointer; }
   .btn:hover { background: #1d4ed8; }
+  .createbox { background: #171e2e; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  .createbox .lbl { font-size: 14px; font-weight: 600; margin: 0 0 10px; }
+  .createform { display: flex; gap: 10px; flex-wrap: wrap; }
+  .createform input { padding: 10px 12px; border-radius: 8px; border: 1px solid #232c42; background: #0f1420; color: #e8ecf4; font-size: 14px; }
+  .createform input[type=text].name { flex: 2 1 200px; }
+  .createform input[type=text].server { flex: 3 1 260px; }
+  .createform input:focus { outline: none; border-color: #2563eb; }
+  .createbox .hint { color: #9aa7bd; font-size: 12px; margin: 10px 0 0; line-height: 1.6; }
 </style>
 </head>
 <body>
@@ -29,6 +37,20 @@
     <h1>📊 Users Analyzer</h1>
     <p>உங்கள் apps-ன் பயனர் புள்ளிவிவரங்கள் — ஒரே இடத்தில்.</p>
   </header>
+
+  <div class="createbox">
+    <p class="lbl">➕ புதிய App உருவாக்கு</p>
+    <form class="createform" method="post" action="/create">
+      <input type="text" name="name" class="name" placeholder="App பெயர் (எ.கா. My Super App)" required>
+      <input type="text" name="server" class="server" placeholder="Server URL (override) — விட்டால் cf console.txt-லிருந்து தானாக" value="{{ default_server or '' }}">
+      <button class="btn" type="submit">📋 HTML Code உருவாக்கு</button>
+    </form>
+    <p class="hint">
+      Default Server URL: <code>{{ default_server or request.host_url }}</code>
+      &nbsp;·&nbsp; அல்லது <a href="/create">மேலும் விவரத்துடன் /create திறக்க →</a>
+    </p>
+  </div>
+
   {% if apps %}
   <div class="tablebox">
     <table>
@@ -47,15 +69,18 @@
         <td>{{ a.sessions }}</td>
         <td>{{ a.total_seconds | dur }}</td>
         <td>{{ a.last_active or "—" }}</td>
-        <td><a class="btn" href="/app/{{ a.app_id }}">பார்க்க →</a></td>
+        <td>
+          <a class="btn" href="/app/{{ a.app_id }}">📊 →</a>
+          <a class="btn" style="background:#232c42" href="/app/{{ a.app_id }}/code">📋 Code</a>
+        </td>
       </tr>
       {% endfor %}
     </table>
   </div>
   {% else %}
   <div class="empty">
-    <p>இன்னும் apps இல்லை.</p>
-    <p>புதிய app உருவாக்க: <code>python analyzer.py new "My App"</code></p>
+    <p>இன்னும் apps இல்லை — மேலே பெயர் enter செய்து <code>HTML Code உருவாக்கு</code> button-ஐ அழுத்துங்கள்.</p>
+    <p>அல்லது CLI-ல்: <code>python analyzer.py new "My App"</code></p>
     <p>வந்த HTML code-ஐ உங்கள் app-ல் ஒட்டியவுடன் data இங்கே தெரியும்.</p>
   </div>
   {% endif %}

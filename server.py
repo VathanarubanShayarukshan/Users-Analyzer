@@ -257,7 +257,7 @@ def index():
              (SELECT MAX(last_seen) FROM sessions s WHERE s.app_id = a.app_id) AS last_active
            FROM apps a ORDER BY a.created_at DESC"""
     ).fetchall()
-    return render_template("dashboard.html", apps=apps)
+    return render_template("dashboard.html", apps=apps, default_server=public_server_url())
 
 
 @app.route("/app/<app_id>")
