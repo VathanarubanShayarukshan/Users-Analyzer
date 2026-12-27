@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ta">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,28 +7,29 @@
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Segoe UI", "Noto Sans Tamil", system-ui, sans-serif; background: #0f1420; color: #e8ecf4; }
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 60px; }
-  header h1 { margin: 0 0 4px; font-size: 26px; }
-  header p { margin: 0 0 24px; color: #9aa7bd; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #0f1420; color: #e8ecf4; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 20px 14px 48px; }
+  header h1 { margin: 0 0 3px; font-size: 22px; }
+  header p { margin: 0 0 16px; color: #9aa7bd; font-size: 13px; }
   a { color: #6ea8fe; text-decoration: none; }
-  .tablebox { border-radius: 12px; overflow: auto; background: #171e2e; }
-  table { width: 100%; border-collapse: collapse; }
-  th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #232c42; font-size: 14px; white-space: nowrap; }
-  th { background: #1c2438; color: #9aa7bd; font-weight: 600; }
-  tr:last-child td { border-bottom: none; }
-  .empty { background: #171e2e; border-radius: 12px; padding: 32px; text-align: center; color: #9aa7bd; line-height: 1.9; }
-  code { background: #232c42; padding: 2px 8px; border-radius: 6px; font-size: 13px; }
-  .btn { display: inline-block; background: #2563eb; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 13px; border: none; cursor: pointer; }
-  .btn:hover { background: #1d4ed8; }
-  .createbox { background: #171e2e; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
-  .createbox .lbl { font-size: 14px; font-weight: 600; margin: 0 0 10px; }
-  .createform { display: flex; gap: 10px; flex-wrap: wrap; }
-  .createform input { padding: 10px 12px; border-radius: 8px; border: 1px solid #232c42; background: #0f1420; color: #e8ecf4; font-size: 14px; }
-  .createform input[type=text].name { flex: 2 1 200px; }
-  .createform input[type=text].server { flex: 3 1 260px; }
+  .createbox { background: #171e2e; border-radius: 10px; padding: 12px; margin-bottom: 14px; }
+  .createbox .lbl { font-size: 13px; font-weight: 600; margin: 0 0 8px; }
+  .createform { display: flex; gap: 8px; flex-wrap: wrap; }
+  .createform input { padding: 8px 10px; border-radius: 7px; border: 1px solid #232c42; background: #0f1420; color: #e8ecf4; font-size: 13px; }
+  .createform input[name=name] { flex: 1 1 160px; }
   .createform input:focus { outline: none; border-color: #2563eb; }
-  .createbox .hint { color: #9aa7bd; font-size: 12px; margin: 10px 0 0; line-height: 1.6; }
+  .createbox .hint { color: #9aa7bd; font-size: 11px; margin: 8px 0 0; line-height: 1.5; }
+  .tablebox { border-radius: 10px; overflow: auto; background: #171e2e; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #232c42; font-size: 12px; white-space: nowrap; }
+  th { background: #1c2438; color: #9aa7bd; font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+  tr:last-child td { border-bottom: none; }
+  td.actions { white-space: normal; }
+  td.actions .btn + .btn { margin-left: 4px; }
+  .empty { background: #171e2e; border-radius: 10px; padding: 28px; text-align: center; color: #9aa7bd; line-height: 1.8; font-size: 13px; }
+  code { background: #232c42; padding: 1px 6px; border-radius: 5px; font-size: 11px; }
+  .btn { display: inline-block; background: #2563eb; color: #fff; padding: 6px 10px; border-radius: 7px; font-size: 12px; border: none; cursor: pointer; }
+  .btn:hover { background: #1d4ed8; }
   .btn.ghost { background: #232c42; }
   .btn.danger { background: #7f1d1d; }
   .btn.danger:hover { background: #991b1b; }
@@ -38,18 +39,18 @@
 <div class="wrap">
   <header>
     <h1>📊 Users Analyzer</h1>
-    <p>உங்கள் apps-ன் பயனர் புள்ளிவிவரங்கள் — ஒரே இடத்தில்.</p>
+    <p>User analytics for all your apps — in one place.</p>
   </header>
 
   <div class="createbox">
-    <p class="lbl">➕ புதிய App உருவாக்கு</p>
+    <p class="lbl">➕ New app</p>
     <form class="createform" method="post" action="/create">
-      <input type="text" name="name" class="name" placeholder="App பெயர் (எ.கா. My Super App)" required>
-      <button class="btn" type="submit">📋 HTML Code உருவாக்கு</button>
+      <input type="text" name="name" class="name" placeholder="App name (e.g. My Super App)" required>
+      <button class="btn" type="submit">📋 Generate HTML Code</button>
     </form>
     <p class="hint">
-      Server URL: <code>{{ default_server }}</code> <span style="opacity:.6">— cf console.txt-லிருந்து தானாக</span>
-      &nbsp;·&nbsp; அல்லது <a href="/create">மேலும் விவரத்துடன் /create திறக்க →</a>
+      Server URL: <code>{{ default_server }}</code> <span style="opacity:.6">— auto from cf console.txt</span>
+      &nbsp;·&nbsp; or <a href="/create">open /create for details →</a>
     </p>
   </div>
 
@@ -58,10 +59,10 @@
     <table>
       <tr>
         <th>App</th>
-        <th>தனித்துவ பயனர்கள்</th>
-        <th>வருகைகள் (Sessions)</th>
-        <th>மொத்த பயன்பாட்டு நேரம்</th>
-        <th>கடைசி செயல்பாடு (UTC)</th>
+        <th>Users</th>
+        <th>Sessions</th>
+        <th>Total Time</th>
+        <th>Last Active (UTC)</th>
         <th></th>
       </tr>
       {% for a in apps %}
@@ -71,12 +72,12 @@
         <td>{{ a.sessions }}</td>
         <td>{{ a.total_seconds | dur }}</td>
         <td>{{ a.last_active or "—" }}</td>
-        <td style="white-space: normal;">
-          <a class="btn" href="/app/{{ a.app_id }}">📊 Analytics</a>
-          <a class="btn ghost" href="/app/{{ a.app_id }}/code">📋 Code</a>
-          <a class="btn ghost" href="/export/{{ a.app_id }}/sessions.csv" title="Download sessions CSV">⬇ CSV</a>
-          <form method="post" action="/app/{{ a.app_id }}/delete" onsubmit="return confirm('{{ a.name }} app-ஐ நிரந்தரமாக நீக்குவீர்களா?')" style="display:inline">
-            <button class="btn danger" type="submit">🗑 Delete</button>
+        <td class="actions">
+          <a class="btn" href="/app/{{ a.app_id }}">📊</a>
+          <a class="btn ghost" href="/app/{{ a.app_id }}/code" title="Tracking code">📋</a>
+          <a class="btn ghost" href="/export/{{ a.app_id }}/sessions.csv" title="Download sessions CSV">⬇</a>
+          <form method="post" action="/app/{{ a.app_id }}/delete" onsubmit="return confirm('Permanently delete the “{{ a.name }}” app and all its data?')" style="display:inline">
+            <button class="btn danger" type="submit" title="Delete app">🗑</button>
           </form>
         </td>
       </tr>
@@ -85,9 +86,9 @@
   </div>
   {% else %}
   <div class="empty">
-    <p>இன்னும் apps இல்லை — மேலே பெயர் enter செய்து <code>HTML Code உருவாக்கு</code> button-ஐ அழுத்துங்கள்.</p>
-    <p>அல்லது CLI-ல்: <code>python analyzer.py new "My App"</code></p>
-    <p>வந்த HTML code-ஐ உங்கள் app-ல் ஒட்டியவுடன் data இங்கே தெரியும்.</p>
+    <p>No apps yet — enter a name above and press <code>Generate HTML Code</code>.</p>
+    <p>Or via CLI: <code>python analyzer.py new "My App"</code></p>
+    <p>Once you paste the generated code into your app, data shows up here.</p>
   </div>
   {% endif %}
 </div>

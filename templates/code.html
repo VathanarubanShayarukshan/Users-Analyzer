@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ta">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,7 @@
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Segoe UI", "Noto Sans Tamil", system-ui, sans-serif; background: #0f1420; color: #e8ecf4; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #0f1420; color: #e8ecf4; }
   .wrap { max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; }
   a { color: #6ea8fe; text-decoration: none; }
   h1 { margin: 8px 0 2px; font-size: 24px; }
@@ -27,7 +27,7 @@
 <div class="wrap">
   <a href="/app/{{ a.app_id }}">← {{ a.name }} Analytics</a>
   <h1>📋 {{ a.name }} — Tracking Code</h1>
-  <p class="sub">Server URL: <code>{{ server }}</code> (<code>cf console.txt</code>-லிருந்து தானாக படிக்கப்பட்டது)</p>
+  <p class="sub">Server URL: <code>{{ server }}</code> (read automatically from <code>cf console.txt</code>)</p>
   <div class="box">
     <div class="row">
       <strong>HTML Code</strong>
@@ -36,13 +36,13 @@
         <a class="btn ghost" href="/app/{{ a.app_id }}">📊 Analytics</a>
         <a class="btn ghost" href="/export/{{ a.app_id }}/sessions.csv">⬇ CSV</a>
         <a class="btn ghost" href="/">← Dashboard</a>
-        <form method="post" action="/app/{{ a.app_id }}/delete" onsubmit="return confirm('{{ a.name }} app-ஐ நிரந்தரமாக நீக்குவீர்களா?')" style="display:inline">
+        <form method="post" action="/app/{{ a.app_id }}/delete" onsubmit="return confirm('Permanently delete the “{{ a.name }}” app and all its data?')" style="display:inline">
           <button class="btn danger" type="submit">🗑 Delete</button>
         </form>
       </span>
     </div>
     <pre id="snippet">{{ snippet }}</pre>
-    <p class="hint">இந்த code-ஐ உங்கள் app HTML-ன் <code>&lt;/body&gt;</code> tag-க்கு <strong>முன்</strong> ஒட்டவும்.</p>
+    <p class="hint">Paste this code just <strong>before</strong> the <code>&lt;/body&gt;</code> tag in your app's HTML.</p>
   </div>
 </div>
 <script>

@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="ta">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>புதிய App — Users Analyzer</title>
+<title>New App — Users Analyzer</title>
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Segoe UI", "Noto Sans Tamil", system-ui, sans-serif; background: #0f1420; color: #e8ecf4; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #0f1420; color: #e8ecf4; }
   .wrap { max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; }
   a { color: #6ea8fe; text-decoration: none; }
   h1 { margin: 8px 0 2px; font-size: 24px; }
@@ -32,28 +32,28 @@
 <body>
 <div class="wrap">
   <a href="/">← Dashboard</a>
-  <h1>➕ புதிய App உருவாக்க</h1>
-  <p class="sub">App பெயரை enter செய்தால் HTML tracking code கிடைக்கும் — உங்கள் app-ல் ஒட்டினால் போதும்.</p>
+  <h1>➕ Create a New App</h1>
+  <p class="sub">Enter an app name to get an HTML tracking snippet — just paste it into your app.</p>
 
   <div class="box">
     <form method="post" action="/create">
-      <label for="name">App பெயர்</label>
-      <input type="text" id="name" name="name" placeholder="எ.கா. My Super App" value="{{ name or '' }}" autofocus required>
-      <button class="btn" type="submit" style="margin-top:14px">📋 HTML Code உருவாக்கு</button>
+      <label for="name">App name</label>
+      <input type="text" id="name" name="name" placeholder="e.g. My Super App" value="{{ name or '' }}" autofocus required>
+      <button class="btn" type="submit" style="margin-top:14px">📋 Generate HTML Code</button>
     </form>
     <p class="hint" style="margin-bottom:0">
-      🔗 Server URL (tracking code-ல் பயன்படுவது): <code>{{ server }}</code><br>
-      இந்த URL <code>cf console.txt</code> file-லிருந்து தானாக படிக்கப்படுகிறது (Cloudflare tunnel).
+      🔗 Server URL used in the tracking code: <code>{{ server }}</code><br>
+      This URL is read automatically from <code>cf console.txt</code> (Cloudflare tunnel).
     </p>
   </div>
 
   {% if error %}<div class="error">{{ error }}</div>{% endif %}
 
   {% if snippet %}
-  <div class="ok">✅ <strong>{{ name }}</strong> உருவாக்கப்பட்டது! App ID: <code>{{ app_id }}</code> — Dashboard-ல் இப்போது தெரியும்.</div>
+  <div class="ok">✅ <strong>{{ name }}</strong> created! App ID: <code>{{ app_id }}</code> — now visible on the dashboard.</div>
   <div class="box">
     <div class="row" style="justify-content: space-between; margin-bottom: 12px;">
-      <strong>உங்கள் HTML Tracking Code</strong>
+      <strong>Your HTML Tracking Code</strong>
       <span>
         <button class="btn green" type="button" onclick="copyCode()">📋 Copy</button>
         <a class="btn ghost" href="/app/{{ app_id }}">📊 Analytics</a>
@@ -62,7 +62,7 @@
       </span>
     </div>
     <pre id="snippet">{{ snippet }}</pre>
-    <p class="hint">இந்த code-ஐ உங்கள் app HTML-ன் <code>&lt;/body&gt;</code> tag-க்கு <strong>முன்</strong> ஒட்டவும். முதல் visit வந்தவுடன் data dashboard-ல் தெரியும்.</p>
+    <p class="hint">Paste this code just <strong>before</strong> the <code>&lt;/body&gt;</code> tag in your app's HTML. Data will show on the dashboard after the first visit.</p>
   </div>
   {% endif %}
 </div>

@@ -205,7 +205,7 @@ def create():
         name = (request.form.get("name") or "").strip()[:120]
         if not name:
             return render_template(
-                "create.html", server=public_server_url(), error="App பெயர் தேவை."
+                "create.html", server=public_server_url(), error="App name is required."
             ), 400
         app_id, snippet, server = make_snippet(name)
         return render_template(

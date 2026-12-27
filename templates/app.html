@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ta">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,7 @@
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Segoe UI", "Noto Sans Tamil", system-ui, sans-serif; background: #0f1420; color: #e8ecf4; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #0f1420; color: #e8ecf4; }
   .wrap { max-width: 1200px; margin: 0 auto; padding: 24px 16px 60px; }
   a { color: #6ea8fe; text-decoration: none; }
   h1 { margin: 8px 0 2px; font-size: 24px; }
@@ -40,20 +40,20 @@
 </head>
 <body>
 <div class="wrap">
-  <a href="/">← எல்லா Apps</a>
+  <a href="/">← All Apps</a>
   <h1>{{ a.name }}</h1>
-  <p class="sub">App ID: <code>{{ a.app_id }}</code> &nbsp;|&nbsp; உருவாக்கப்பட்டது: {{ a.created_at }} UTC</p>
+  <p class="sub">App ID: <code>{{ a.app_id }}</code> &nbsp;|&nbsp; Created: {{ a.created_at }} UTC</p>
 
   <div class="cards">
-    <div class="card"><div class="lbl">தனித்துவ பயனர்கள் (Cookie)</div><div class="num">{{ users_count }}</div></div>
-    <div class="card"><div class="lbl">மொத்த வருகைகள்</div><div class="num">{{ sessions_count }}</div></div>
-    <div class="card"><div class="lbl">மொத்த பயன்பாட்டு நேரம்</div><div class="num">{{ total_seconds | dur }}</div></div>
-    <div class="card"><div class="lbl">சராசரி வருகை நேரம்</div><div class="num">{{ avg_seconds | dur }}</div></div>
+    <div class="card"><div class="lbl">Unique Users (Cookie)</div><div class="num">{{ users_count }}</div></div>
+    <div class="card"><div class="lbl">Total Sessions</div><div class="num">{{ sessions_count }}</div></div>
+    <div class="card"><div class="lbl">Total Time</div><div class="num">{{ total_seconds | dur }}</div></div>
+    <div class="card"><div class="lbl">Avg Session</div><div class="num">{{ avg_seconds | dur }}</div></div>
   </div>
 
   <div class="charts">
-    <div class="chartbox"><h3>தினசரி வருகைகள் (கடைசி 14 நாட்கள்)</h3><canvas id="dailyChart"></canvas></div>
-    <div class="chartbox"><h3>நாடுகள் வாரியாக பயனர்கள்</h3><canvas id="countryChart"></canvas></div>
+    <div class="chartbox"><h3>Daily Sessions (last 14 days)</h3><canvas id="dailyChart"></canvas></div>
+    <div class="chartbox"><h3>Users by Country</h3><canvas id="countryChart"></canvas></div>
   </div>
 
   <div class="downloads">
@@ -63,39 +63,39 @@
     <a class="btn" href="/export/{{ a.app_id }}/users.json">⬇ Users JSON</a>
     <a class="btn ghost" href="/app/{{ a.app_id }}/code">📋 Tracking Code</a>
     <a class="btn ghost" href="/">← Dashboard</a>
-    <form method="post" action="/app/{{ a.app_id }}/delete" onsubmit="return confirm('{{ a.name }} app-ஐ நிரந்தரமாக நீக்குவீர்களா?')" style="display:inline">
+    <form method="post" action="/app/{{ a.app_id }}/delete" onsubmit="return confirm('Permanently delete the “{{ a.name }}” app and all its data?')" style="display:inline">
       <button class="btn danger" type="submit">🗑 Delete App</button>
     </form>
   </div>
 
-  <h2>🌍 நாடுகள்</h2>
+  <h2>🌍 Countries</h2>
   <div class="tablebox">
     <table>
-      <tr><th>நாடு</th><th>பயனர்கள்</th></tr>
+      <tr><th>Country</th><th>Users</th></tr>
       {% for c in countries %}
       <tr><td>{{ c.country }}</td><td>{{ c.c }}</td></tr>
       {% else %}
-      <tr><td colspan="2" class="empty">Data இல்லை</td></tr>
+      <tr><td colspan="2" class="empty">No data</td></tr>
       {% endfor %}
     </table>
   </div>
 
-  <h2>🔗 அதிகம் பார்வையிட்ட Pages</h2>
+  <h2>🔗 Top Pages</h2>
   <div class="tablebox">
     <table>
-      <tr><th>Page URL</th><th>வருகைகள்</th></tr>
+      <tr><th>Page URL</th><th>Sessions</th></tr>
       {% for p in pages %}
       <tr><td>{{ p.page }}</td><td>{{ p.c }}</td></tr>
       {% else %}
-      <tr><td colspan="2" class="empty">Data இல்லை</td></tr>
+      <tr><td colspan="2" class="empty">No data</td></tr>
       {% endfor %}
     </table>
   </div>
 
-  <h2>👥 சமீபத்திய பயனர்கள் (50)</h2>
+  <h2>👥 Recent Users (50)</h2>
   <div class="tablebox">
     <table>
-      <tr><th>Cookie ID</th><th>நாடு</th><th>முதல் வருகை (UTC)</th><th>கடைசி வருகை (UTC)</th><th>மொத்த நேரம்</th></tr>
+      <tr><th>Cookie ID</th><th>Country</th><th>First Visit (UTC)</th><th>Last Visit (UTC)</th><th>Total Time</th></tr>
       {% for u in recent_users %}
       <tr>
         <td><code title="{{ u.cookie_id }}">{{ u.cookie_id[:8] }}…</code></td>
@@ -105,15 +105,15 @@
         <td>{{ u.total_seconds | dur }}</td>
       </tr>
       {% else %}
-      <tr><td colspan="5" class="empty">Data இல்லை</td></tr>
+      <tr><td colspan="5" class="empty">No data</td></tr>
       {% endfor %}
     </table>
   </div>
 
-  <h2>🕒 சமீபத்திய வருகைகள் (100)</h2>
+  <h2>🕒 Recent Sessions (100)</h2>
   <div class="tablebox">
     <table>
-      <tr><th>Session</th><th>பயனர்</th><th>நாடு</th><th>நேரம்</th><th>தொடக்கம் (UTC)</th><th>Page</th></tr>
+      <tr><th>Session</th><th>User</th><th>Country</th><th>Duration</th><th>Started (UTC)</th><th>Page</th></tr>
       {% for s in recent_sessions %}
       <tr>
         <td><code title="{{ s.sid }}">{{ s.sid[:8] }}…</code></td>
@@ -124,7 +124,7 @@
         <td class="muted">{{ s.page }}</td>
       </tr>
       {% else %}
-      <tr><td colspan="6" class="empty">Data இல்லை</td></tr>
+      <tr><td colspan="6" class="empty">No data</td></tr>
       {% endfor %}
     </table>
   </div>
@@ -139,7 +139,7 @@
     type: "bar",
     data: {
       labels: daily.map(d => d.d),
-      datasets: [{ label: "வருகைகள்", data: daily.map(d => d.c), backgroundColor: "#3b82f6", borderRadius: 6 }]
+      datasets: [{ label: "Sessions", data: daily.map(d => d.c), backgroundColor: "#3b82f6", borderRadius: 6 }]
     },
     options: {
       plugins: { legend: { display: false } },
