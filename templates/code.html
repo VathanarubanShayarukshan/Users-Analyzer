@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ a.name }} — Tracking Code</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", "Noto Sans Tamil", system-ui, sans-serif; background: #0f1420; color: #e8ecf4; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 24px 16px 60px; }
+  a { color: #6ea8fe; text-decoration: none; }
+  h1 { margin: 8px 0 2px; font-size: 24px; }
+  .sub { color: #9aa7bd; margin: 0 0 20px; font-size: 13px; }
+  .box { background: #171e2e; border-radius: 12px; padding: 20px; }
+  .btn { display: inline-block; background: #16a34a; color: #fff; padding: 10px 18px; border-radius: 8px; font-size: 14px; border: none; cursor: pointer; }
+  .btn.ghost { background: #232c42; }
+  code { background: #232c42; padding: 2px 8px; border-radius: 6px; font-size: 13px; word-break: break-all; }
+  pre { background: #0f1420; border: 1px solid #232c42; border-radius: 8px; padding: 14px; overflow: auto; max-height: 480px; font-size: 12px; line-height: 1.5; white-space: pre-wrap; word-break: break-all; }
+  .hint { color: #9aa7bd; font-size: 13px; line-height: 1.8; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .ovf { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; margin-top: 12px; }
+  .ovf label { flex: 1 1 320px; }
+  .ovf .ovlbl { display: block; color: #9aa7bd; font-size: 12px; margin-bottom: 6px; }
+  .ovf input { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #232c42; background: #0f1420; color: #e8ecf4; font-size: 14px; }
+  .ovf input:focus { outline: none; border-color: #2563eb; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="/app/{{ a.app_id }}">← {{ a.name }} Analytics</a>
+  <h1>📋 {{ a.name }} — Tracking Code</h1>
+  <p class="sub">Server URL: <code>{{ server }}</code> (<code>cf console.txt</code>-லிருந்து தானாக படிக்கப்பட்டது)</p>
+  <div class="box">
+    <div class="row">
+      <strong>HTML Code</strong>
+      <span>
+        <button class="btn" type="button" onclick="copyCode()">📋 Copy</button>
+        <a class="btn ghost" href="/app/{{ a.app_id }}">📊 Analytics</a>
+      </span>
+    </div>
+    <pre id="snippet">{{ snippet }}</pre>
+    <p class="hint">இந்த code-ஐ உங்கள் app HTML-ன் <code>&lt;/body&gt;</code> tag-க்கு <strong>முன்</strong> ஒட்டவும்.</p>
+
+    <hr style="border:none; border-top:1px solid #232c42; margin:18px 0">
+    <form method="get" action="/app/{{ a.app_id }}/code" class="ovf">
+      <label>
+        <span class="ovlbl">🔗 Server URL மாற்று</span>
+        <input type="text" name="server" placeholder="https://உங்கள்-tunnel.trycloudflare.com" value="{{ override or '' }}">
+      </label>
+      <button class="btn ghost" type="submit">↻ Code மீண்டும் உருவாக்கு</button>
+    </form>
+    <p class="hint" style="margin-top:10px; margin-bottom:0">
+      விட்டால் <code>cf console.txt</code>-லிருந்த URL பயன்படும் (default: <code>{{ server }}</code>).
+      Override enter செய்தால், அந்த URL-உடன் snippet மீண்டும் display ஆகும் — Copy பண்ணியவுடன் use செய்யலாம்.
+    </p>
+  </div>
+</div>
+<script>
+  function copyCode() {
+    var text = document.getElementById("snippet").textContent;
+    function done() {
+      var b = event.target;
+      var old = b.textContent;
+      b.textContent = "✅ Copied!";
+      setTimeout(function () { b.textContent = old; }, 1500);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      done();
+    }
+  }
+</script>
+</body>
+</html>

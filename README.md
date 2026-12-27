@@ -102,6 +102,31 @@ python analyzer.py new
 
 ---
 
+## 🔗 Public URL (`cf console.txt`) — tracking code-ல் embed ஆகும் URL
+
+Web dashboard-ல் (`/create`, `/app/<id>/code`) HTML code உருவாக்கும்போது, snippet-ல் embed ஆகும் server URL ஒரு dedicated txt file-லிருந்து தானாக படிக்கப்படுகிறது:
+
+```
+Users-Analyzer/cf console.txt
+```
+
+அந்த file-ல் இயங்கும் public URL (Cloudflare quick-tunnel URL) paste செய்திருந்தால், snippet அந்த URL-ஐ உதவும். Cloudflare quick-tunnel reboot ஆகியவுடன் URL மாறும் — அப்போது `cf console.txt`-ல் URL மட்டும் புதுப்பிக்கவும்:
+
+```text
+cf quick tunnel — Users Analyzer (running public URL)
+https://your-new-tunnel.trycloudflare.com
+```
+
+- URL இருந்தால்: snippet-ல் அந்த URL embed ஆகும்.
+- URL இல்லையெனில்: server-ன் `request.host_url` (எ.கா. `http://உங்கள்_VPS_IP:5000`) fallback ஆகும்.
+- Cloudflare tunnel URL உடன் வேறும் URLs இருந்தால், கடைசி Cloudflare URL-க்கு முன்னுரிமை.
+
+> **Manual override:** `/create` + `/app/<id>/code` pages-ல் <em>Server URL</em> field இருக்கிறது. அங்கே URL enter செய்தால், txt file-ஐப் பாராமல் அந்த URL snippet-ல் embed ஆகும். (scheme இல்லாமல் `host` மட்டும் எழுதினால், `https://` தானாக சேர்க்கப்படும்.)
+
+`CF_CONSOLE_FILE` environment variable மூலம் வேறு path-ல் உள்ள file-யும் சுட்டிக்காட்டலாம் (VPS-ல் `~/cf console.txt`).
+
+---
+
 ## 🖥️ Server இயக்குவது (manual)
 
 ```bash
@@ -138,6 +163,7 @@ Users-Analyzer/
 │   └── app.html             # Single app analytics + charts
 ├── requirements.txt
 ├── update.sh                # VPS install/update script (GitHub clone/pull)
+├── cf console.txt           # public running URL (snippet-க்கு embed ஆகும்) — உங்கள் tunnel URL paste
 ├── users-analyzer.service   # systemd unit template
 ├── data/analyzer.db         # SQLite database (auto-உருவாகும், git-ல் இல்லை)
 └── snippets/                # Generated HTML codes (git-ல் இல்லை)

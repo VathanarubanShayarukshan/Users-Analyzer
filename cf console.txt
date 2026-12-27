@@ -1,0 +1,4 @@
+cf quick tunnel — Users Analyzer (running public URL)
+# Edit this line whenever the Cloudflare quick-tunnel URL changes.
+# The snippet generator + dashboard read the last URL in this file.
+https://night-dip-january-side.trycloudflare.com

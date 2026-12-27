@@ -10,6 +10,8 @@ from pathlib import Path
 import requests
 from flask import Flask, abort, g, jsonify, render_template, request, Response
 
+from analyzer import build_snippet, find_cf_console_url
+
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 DB_PATH = DATA_DIR / "analyzer.db"
@@ -176,6 +178,72 @@ def track():
 @app.route("/healthz")
 def healthz():
     return jsonify(ok=True, time=now())
+
+
+def public_server_url():
+    return find_cf_console_url() or request.host_url.rstrip("/")
+
+
+def normalize_url(raw):
+    url = (raw or "").strip().rstrip("/")
+    if not url:
+        return None
+    if not url.startswith(("http://", "https://")):
+        url = "https://" + url
+    return url
+
+
+def make_snippet(name, server=None):
+    if not server:
+        server = public_server_url()
+    app_id, snippet = build_snippet(name, server)
+    out_dir = BASE_DIR / "snippets"
+    out_dir.mkdir(exist_ok=True)
+    (out_dir / (app_id + ".html")).write_text(snippet, encoding="utf-8")
+    db = get_db()
+    db.execute(
+        "INSERT OR IGNORE INTO apps (app_id, name, created_at) VALUES (?, ?, ?)",
+        (app_id, name, now()),
+    )
+    db.commit()
+    return app_id, snippet, server
+
+
+@app.route("/create", methods=["GET", "POST"])
+def create():
+    if request.method == "POST":
+        name = (request.form.get("name") or "").strip()[:120]
+        override = normalize_url(request.form.get("server") or "")
+        if not name:
+            return render_template(
+                "create.html",
+                server=public_server_url(),
+                server_url_override=override,
+                error="App பெயர் தேவை.",
+            ), 400
+        app_id, snippet, server = make_snippet(name, override)
+        return render_template(
+            "create.html",
+            server=server,
+            server_url_override=override,
+            name=name,
+            app_id=app_id,
+            snippet=snippet,
+        )
+    return render_template("create.html", server=public_server_url())
+
+
+@app.route("/app/<app_id>/code")
+def app_code(app_id):
+    db = get_db()
+    a = db.execute("SELECT * FROM apps WHERE app_id = ?", (app_id,)).fetchone()
+    if a is None:
+        abort(404)
+    override = normalize_url(request.args.get("server") or "")
+    _, snippet, server = make_snippet(a["name"], override)
+    return render_template(
+        "code.html", a=a, snippet=snippet, server=server, override=override
+    )
 
 
 @app.route("/")

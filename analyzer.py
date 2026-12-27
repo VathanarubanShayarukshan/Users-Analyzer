@@ -8,6 +8,7 @@ Usage:
 import argparse
 import hashlib
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -101,6 +102,47 @@ def slugify(name):
     return slug
 
 
+CF_CONSOLE_NAMES = ("cf console.txt", "cf-analyzer.log")
+
+# Prefer a Cloudflare quick-tunnel URL when present; otherwise take the last
+# generic URL in the file (a dedicated "cf console.txt" holds just the live URL).
+TRYFLARE_RE = re.compile(r"https://[a-z0-9-]+\.trycloudflare\.com")
+URL_RE = re.compile(r"https?://[^\s\"'`<>\\)\];,]+")
+
+
+def find_cf_console_url():
+    env = os.environ.get("CF_CONSOLE_FILE")
+    candidates = [Path(env)] if env else []
+    for base in (BASE_DIR, Path.home()):
+        for name in CF_CONSOLE_NAMES:
+            candidates.append(base / name)
+    for path in candidates:
+        try:
+            text = path.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        flare = TRYFLARE_RE.findall(text)
+        if flare:
+            return flare[-1]
+        urls = [u.rstrip(".,;:") for u in URL_RE.findall(text)]
+        urls = [u for u in urls if u]
+        if urls:
+            return urls[-1]
+    return None
+
+
+def build_snippet(name, server):
+    app_id = slugify(name)
+    snippet = (
+        SNIPPET_TEMPLATE
+        .replace("__SERVER__", server.rstrip("/"))
+        .replace("__APP_ID__", app_id)
+        .replace("__APP_NAME_JSON__", json.dumps(name, ensure_ascii=False))
+        .replace("__APP_NAME__", name)
+    )
+    return app_id, snippet
+
+
 def cmd_new(args):
     name = (args.name or "").strip() or input("App பெயர் என்ன? : ").strip()
     if not name:
@@ -108,16 +150,13 @@ def cmd_new(args):
         sys.exit(1)
     server = (args.server or "").strip()
     if not server:
+        server = find_cf_console_url() or ""
+        if server:
+            print(f"cf console.txt-லிருந்து server URL: {server}")
+    if not server:
         server = input("Server URL [http://localhost:5000]: ").strip() or "http://localhost:5000"
     server = server.rstrip("/")
-    app_id = slugify(name)
-    snippet = (
-        SNIPPET_TEMPLATE
-        .replace("__SERVER__", server)
-        .replace("__APP_ID__", app_id)
-        .replace("__APP_NAME_JSON__", json.dumps(name, ensure_ascii=False))
-        .replace("__APP_NAME__", name)
-    )
+    app_id, snippet = build_snippet(name, server)
     out_dir = BASE_DIR / "snippets"
     out_dir.mkdir(exist_ok=True)
     out_file = out_dir / (app_id + ".html")
