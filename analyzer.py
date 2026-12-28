@@ -45,7 +45,12 @@ SNIPPET_TEMPLATE = """<!-- Users Analyzer | App: __APP_NAME__ -->
   }
 
   var uid = readCookie(KEY);
-  if (!uid) { try { uid = localStorage.getItem(KEY); } catch (e) {} }
+  if (!uid) {
+    // Migrate from old app-specific cookie if present
+    uid = readCookie("ua_uid_" + UA_APP);
+    if (!uid) { try { uid = localStorage.getItem("ua_uid_" + UA_APP); } catch (e) {} }
+    if (!uid) { try { uid = localStorage.getItem(KEY); } catch (e) {} }
+  }
   if (!uid) uid = uuid();
   writeCookie(KEY, uid);
   try { localStorage.setItem(KEY, uid); } catch (e) {}
