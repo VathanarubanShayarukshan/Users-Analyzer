@@ -246,7 +246,15 @@ def index():
              (SELECT MAX(last_seen) FROM sessions s WHERE s.app_id = a.app_id) AS last_active
            FROM apps a ORDER BY a.created_at DESC"""
     ).fetchall()
-    return render_template("dashboard.html", apps=apps, default_server=public_server_url())
+    total_users = db.execute("SELECT COUNT(DISTINCT cookie_id) AS c FROM users").fetchone()["c"]
+    total_apps = db.execute("SELECT COUNT(*) AS c FROM apps").fetchone()["c"]
+    return render_template(
+        "dashboard.html",
+        apps=apps,
+        default_server=public_server_url(),
+        total_users=total_users,
+        total_apps=total_apps,
+    )
 
 
 @app.route("/app/<app_id>")

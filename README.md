@@ -9,7 +9,7 @@
 ## ✨ அம்சங்கள் (Features)
 
 - 🏷️ **App பெயர் → HTML code**: `python analyzer.py new "My App"` — உடனே tracking snippet கிடைக்கும்
-- 🍪 **Cookie-based unique users**: ஒவ்வொரு user-க்கும் அவரது browser-ல் `ua_uid_<app>` cookie (2 வருடம்) — **duplicate user data இல்லை**
+- 🍪 **Cookie-based unique users**: ஒவ்வொரு user-க்கும் அவரது browser-ல் **ஒரே common `ua_uid` cookie** (2 வருடம்) — எல்லா apps-க்கும் ஒரே user ID, **duplicate user data இல்லை**
 - ⏱️ **Usage time tracking**: tab visible + activity இருக்கும் நேரம் மட்டும் கணக்கிடப்படும் (idle 60s-க்கு மேல் pause)
 - 🌍 **Country detection**: server-ல் IP-மூலம் நாடு கண்டறியப்படும் (ip-api.com, cache உடன்)
 - 📈 **Web dashboard**: apps list, unique users, sessions, மொத்த/சராசரி நேரம், நாடுகள் chart, தினசரி chart, top pages
@@ -23,7 +23,7 @@
 ```
 [உங்கள் App browser]                [உங்கள் VPS]
  HTML snippet (tracker.js)   POST   Flask server (server.py)
- ├─ cookie: ua_uid_<app>  ────────► ├─ /api/track  → SQLite (data/analyzer.db)
+ ├─ cookie: ua_uid (common)  ─────► ├─ /api/track  → SQLite (data/analyzer.db)
  ├─ session id (ஒவ்வொரு visit)      ├─ IP → Country
  ├─ active time counter             ├─ /          → Dashboard
  └─ 15s heartbeat + pagehide        └─ /export/…  → CSV / JSON download

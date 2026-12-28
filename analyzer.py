@@ -26,7 +26,7 @@ SNIPPET_TEMPLATE = """<!-- Users Analyzer | App: __APP_NAME__ -->
   var UA_SERVER = "__SERVER__";
   var UA_APP = "__APP_ID__";
   var UA_NAME = __APP_NAME_JSON__;
-  var KEY = "ua_uid_" + UA_APP;
+  var KEY = "ua_uid";
 
   function readCookie(name) {
     var m = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));

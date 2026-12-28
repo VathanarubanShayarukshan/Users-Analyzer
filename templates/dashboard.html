@@ -19,6 +19,10 @@
   .createform input[name=name] { flex: 1 1 160px; }
   .createform input:focus { outline: none; border-color: #2563eb; }
   .createbox .hint { color: #9aa7bd; font-size: 11px; margin: 8px 0 0; line-height: 1.5; }
+  .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 14px 0; }
+  .summary .card { background: #171e2e; border-radius: 10px; padding: 14px; }
+  .summary .card .num { font-size: 24px; font-weight: 700; margin-top: 2px; }
+  .summary .card .lbl { color: #9aa7bd; font-size: 12px; }
   .tablebox { border-radius: 10px; overflow: auto; background: #171e2e; }
   table { width: 100%; border-collapse: collapse; }
   th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #232c42; font-size: 12px; white-space: nowrap; }
@@ -52,6 +56,11 @@
       Server URL: <code>{{ default_server }}</code> <span style="opacity:.6">— auto from cf console.txt</span>
       &nbsp;·&nbsp; or <a href="/create">open /create for details →</a>
     </p>
+  </div>
+
+  <div class="summary">
+    <div class="card"><div class="num">{{ total_apps }}</div><div class="lbl">Total Apps</div></div>
+    <div class="card"><div class="num">{{ total_users }}</div><div class="lbl">Total Unique Users (all apps)</div></div>
   </div>
 
   {% if apps %}
